@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b91c1c"><title>مینو | دروستکەری مینو</title>
+<style>
+:root{--red:#b91c1c;--red2:#ef4444;--ink:#241b1b;--muted:#766b6b;--paper:#fff;--bg:#fff5f5;--line:#f1d7d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;padding:25px 18px 30px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #7f1d1d22}
+.wrap{max-width:1100px;margin:auto;padding:0 15px}header .brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:29px;font-weight:bold}h1{font-size:26px;margin:0}header p{margin:8px 0 0;color:#ffe4e4}
+main{max-width:1100px;margin:20px auto;padding:0 15px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;padding:11px 17px;border-radius:13px;color:var(--red);font-weight:bold;white-space:nowrap;cursor:pointer}.tab.active{background:var(--red);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #7f1d1d0a}.hidden{display:none!important}
+h2{font-size:19px;margin:0 0 15px;color:#991b1b}h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:bold;color:#5b4545}input,select,textarea{width:100%;padding:12px;border:1px solid #e8caca;border-radius:11px;background:#fff;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #b91c1c14}
+button{font:inherit;cursor:pointer}.btn{border:0;background:var(--red);color:#fff;padding:11px 16px;border-radius:11px;font-weight:bold}.btn.secondary{background:#fff0f0;color:var(--red);border:1px solid #f0caca}.btn.dark{background:#332626}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.itemrow{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:14px;margin:9px 0}.itemrow img{width:76px;height:68px;object-fit:cover;border-radius:10px;background:#fee}.itemrow .desc{flex:1;min-width:0}.itemrow small{color:var(--muted)}.price{color:var(--red);font-weight:bold;white-space:nowrap}.itemrow button{padding:7px 10px;border-radius:9px;border:0;background:#fff0f0;color:var(--red)}
+.preview{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}.hero{padding:25px 18px;text-align:center;color:#fff;background:linear-gradient(135deg,#991b1b,#ef4444)}.hero h2{color:#fff;font-size:25px;margin:0}.hero p{margin:7px 0 0;color:#ffe4e4}.menu-cat{padding:15px}.menu-cat h3{color:var(--red);border-bottom:2px solid #fee2e2;padding-bottom:8px}.foodgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food{border:1px solid #f3dddd;border-radius:14px;overflow:hidden}.food img{width:100%;height:125px;object-fit:cover;background:#fee}.food .txt{padding:10px}.food p{font-size:12px;color:var(--muted);margin:6px 0}.food b{color:var(--red)}
+#qrcode img{max-width:190px;margin:auto;display:block;border:8px solid white;border-radius:12px}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#854d0e;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}
+footer{text-align:center;color:#927d7d;font-size:12px;padding:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.foodgrid{grid-template-columns:1fr 1fr}.itemrow{flex-wrap:wrap}.itemrow .desc{min-width:130px}.itemrow img{width:65px;height:60px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">م</div><div><h1>مینو</h1><div>دروستکەری مینو و بارکۆدی QR</div></div></div><p>مینیوی خواردنگەکەت دروست بکە، دیزاین بکە و بە لینک بڵاوی بکەرەوە.</p></div></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="details">زانیاری شوێن</button><button class="tab" data-tab="items">خواردنەکان</button><button class="tab" data-tab="design">دیزاین</button><button class="tab" data-tab="preview">پیشاندانی مینو</button><button class="tab" data-tab="share">لینک و QR</button>
+</div>
+<section id="details" class="panel">
+<h2>زانیاری خواردنگە / کافێ</h2><div class="grid">
+<div class="field"><label>ناوی شوێن</label><input id="restaurant" value="خواردنگەی من" placeholder="ناوی خواردنگە"></div>
+<div class="field"><label>ژمارەی مۆبایل</label><input id="phone" placeholder="07xxxxxxxxx"></div>
+<div class="field"><label>ناونیشان</label><input id="address" placeholder="شار، گەڕەک، ناونیشان"></div>
+<div class="field"><label>کاتی کارکردن</label><input id="hours" placeholder="١٠ی بەیانی - ١٢ی شەو"></div>
+<div class="field"><label>بەهای گەیاندن (دینار)</label><input id="delivery" type="number" min="0" value="3000"></div>
+<div class="field"><label>ماوەی گەیاندن</label><input id="deliverytime" placeholder="٣٠ - ٤٥ خولەک"></div>
+<div class="field full"><label>دەربارەی شوێن</label><textarea id="about" rows="2" placeholder="کورتە باسێک دەربارەی خواردنگەکەت..."></textarea></div>
+</div><div class="actions"><button class="btn" onclick="saveDetails()">پاشەکەوتکردنی زانیاری</button></div>
+</section>
+<section id="items" class="panel hidden"><h2>زیادکردنی خواردن و نرخ</h2>
+<div class="grid">
+<div class="field"><label>ناوی خواردن</label><input id="iname" placeholder="بۆ نموونە: برگری تایبەت"></div>
+<div class="field"><label>بەش / جۆر</label><input id="icat" list="cats" placeholder="بۆ نموونە: برگر"><datalist id="cats"><option>خواردنی سەرەکی</option><option>برگر</option><option>پیتزا</option><option>خواردنەوە</option><option>شیرینی</option><option>سالاد</option></datalist></div>
+<div class="field"><label>نرخ (دینار)</label><input id="iprice" type="number" min="0" placeholder="5000"></div>
+<div class="field"><label>لینکی وێنە</label><input id="iimage" placeholder="https://..."></div>
+<div class="field full"><label>وەسفی خواردن</label><input id="idesc" placeholder="پێکهاتە و وردەکاری..."></div>
+</div><div class="actions"><button class="btn" onclick="addItem()">+ زیادکردنی خواردن</button><button class="btn secondary" onclick="addSamples()">زیادکردنی نموونەی ئامادە</button></div>
+<div style="margin-top:18px"><h3>لیستی خواردنەکان</h3><div id="itemlist"></div></div></section>
+<section id="design" class="panel hidden"><h2>هەڵبژاردنی دیزاین</h2><p style="color:#766b6b">یەکێک لەم ڕووکارانە هەڵبژێرە؛ هەموویان بە شێوەی مۆبایل گونجاون.</p>
+<div class="grid">
+<button class="btn secondary" onclick="setDesign('classic')">🔴 کلاسیکی سور</button><button class="btn secondary" onclick="setDesign('dark')">🌙 شەوانە</button><button class="btn secondary" onclick="setDesign('minimal')">✨ سادە و پاک</button><button class="btn secondary" onclick="setDesign('warm')">🍂 گەرم و جوان</button>
+</div></section>
+<section id="preview" class="panel hidden"><h2>پیشاندانی مینو</h2><div id="menupreview" class="preview"></div><div class="actions"><button class="btn" onclick="renderPreview()">نوێکردنەوەی پیشاندان</button><button class="btn secondary" onclick="window.print()">چاپکردن / PDF</button></div></section>
+<section id="share" class="panel hidden"><h2>لینک و بارکۆدی QR</h2>
+<div class="note">بۆ ئەوەی کڕیارەکان مینو ببینن و لینکەکە لە مۆبایلەکانیان بکەنەوە، ئەم پڕۆژەیە دەبێت لە وێبسایتێکدا بڵاو بکرێتەوە (وەک GitHub Pages یان Netlify). پاش بڵاوکردنەوە، لینکی سایتەکەت لێرە دابنێ.</div>
+<div class="field" style="margin-top:14px"><label>لینکی بڵاوکراوەی مینو</label><input id="publicurl" placeholder="https://your-menu-site.com"></div>
+<div class="actions"><button class="btn" onclick="makeQR()">دروستکردنی QR</button><button class="btn secondary" onclick="copyShare()">کۆپیکردنی لینک</button><button class="btn secondary" onclick="downloadData()">داگرتنی داتای مینو</button><button class="btn secondary" onclick="document.getElementById('importfile').click()">هێنانەوەی داتا</button><input id="importfile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+<div id="qrcode" style="text-align:center;margin:20px auto"></div><p id="qrnote" style="text-align:center;color:#766b6b;font-size:13px"></p>
+</section>
+<footer>مینو © دروستکراو بۆ دروستکردنی مینیوی دیجیتاڵ</footer>
+</main>
+<script>
+let items=[],design='classic';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='preview')renderPreview();if(b.dataset.tab==='items')renderItems()}));
+function details(){return {restaurant:$('restaurant').value,phone:$('phone').value,address:$('address').value,hours:$('hours').value,delivery:$('delivery').value,deliverytime:$('deliverytime').value,about:$('about').value}}
+function saveDetails(){localStorage.setItem('minu_details',JSON.stringify(details()));alert('زانیاری پاشەکەوت کرا.')}
+function addItem(){let name=$('iname').value.trim();if(!name){alert('تکایە ناوی خواردن بنووسە');return}items.push({id:Date.now(),name,cat:$('icat').value||'خواردنی سەرەکی',price:Number($('iprice').value)||0,image:$('iimage').value||'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600',desc:$('idesc').value});['iname','icat','iprice','iimage','idesc'].forEach(x=>$(x).value='');persist();renderItems()}
+function addSamples(){items.push({id:Date.now()+1,name:'برگری تایبەت',cat:'برگر',price:6500,image:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600',desc:'گۆشتی تازە، پەنیر و سۆسی تایبەت'},{id:Date.now()+2,name:'پیتزای پەنیر',cat:'پیتزا',price:8000,image:'https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600',desc:'پیتزای گەرم بە پەنیری زۆر'},{id:Date.now()+3,name:'ئاوی میوە',cat:'خواردنەوە',price:2500,image:'https://images.unsplash.com/photo-1546173159-315724a31696?w=600',desc:'ئاوی میوەی تازە'});persist();renderItems()}
+function persist(){localStorage.setItem('minu_items',JSON.stringify(items))}
+function renderItems(){$('itemlist').innerHTML=items.length?items.map(i=>`<div class="itemrow"><img src="${esc(i.image)}" onerror="this.src='https://placehold.co/100x80?text=Food'"><div class="desc"><b>${esc(i.name)}</b><br><small>${esc(i.cat)} · ${esc(i.desc||'')}</small></div><span class="price">${i.price.toLocaleString('en-US')} د.ع</span><button onclick="removeItem(${i.id})">سڕینەوە</button></div>`).join(''):'<p style="color:#766b6b">هێشتا هیچ خواردنێک زیاد نەکراوە.</p>'}
+function removeItem(id){items=items.filter(x=>x.id!==id);persist();renderItems()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setDesign(d){design=d;localStorage.setItem('minu_design',d);alert('دیزاین هەڵبژێردرا');}
+function renderPreview(){let d=details(),cats=[...new Set(items.map(i=>i.cat))],bg=design==='dark'?'#241b1b':design==='warm'?'#fff4e6':'#fff',fg=design==='dark'?'#fff':'#241b1b',accent=design==='warm'?'#a16207':'#b91c1c';$('menupreview').style.background=bg;$('menupreview').style.color=fg;$('menupreview').innerHTML=`<div class="hero"><h2>${esc(d.restaurant||'مینیوی من')}</h2><p>${esc(d.about||'بەخێربێن بۆ مینیوی ئێمە')}</p></div>${cats.map(c=>`<div class="menu-cat"><h3 style="color:${accent}">${esc(c)}</h3><div class="foodgrid">${items.filter(i=>i.cat===c).map(i=>`<div class="food"><img src="${esc(i.image)}" onerror="this.src='https://placehold.co/400x250?text=Food'"><div class="txt"><b>${esc(i.name)}</b><p>${esc(i.desc)}</p><strong style="color:${accent}">${i.price.toLocaleString('en-US')} د.ع</strong></div></div>`).join('')}</div></div>`).join('')||'<p style="padding:20px;text-align:center">خواردنەکانت لە بەشی خواردنەکان زیاد بکە.</p>'}<div style="padding:15px;background:${design==='dark'?'#392c2c':'#fff0f0'};line-height:2;font-size:13px"><b>پەیوەندی و گەیاندن</b><br>مۆبایل: ${esc(d.phone||'—')}<br>ناونیشان: ${esc(d.address||'—')}<br>کات: ${esc(d.hours||'—')}<br>گەیاندن: ${esc(d.delivery||'0')} د.ع · ${esc(d.deliverytime||'—')}</div>`}
+function payload(){return {details:details(),items,design}}
+function makeQR(){let u=$('publicurl').value.trim();if(!u){alert('سەرەتا لینکی وێبسایتەکەت بنووسە');return}if(!/^https?:\/\//i.test(u)){alert('لینکەکە دەبێت بە https:// یان http:// دەست پێ بکات');return}$('qrcode').innerHTML=`<img alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(u)}">`;$('qrnote').textContent='QR بۆ ئەم لینکە دروست کرا: '+u}
+function copyShare(){let u=$('publicurl').value.trim();if(!u){alert('لینک بنووسە');return}navigator.clipboard?.writeText(u).then(()=>alert('لینک کۆپی کرا')).catch(()=>alert(u))}
+function downloadData(){let blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minu-menu-data.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);items=x.items||[];Object.entries(x.details||{}).forEach(([k,v])=>{if($(k))$(k).value=v});design=x.design||'classic';persist();renderItems();alert('داتا بە سەرکەوتوویی هێنرایەوە')}catch{alert('فایلی JSON دروست نییە')}};r.readAsText(f)}
+try{items=JSON.parse(localStorage.getItem('minu_items')||'[]');let d=JSON.parse(localStorage.getItem('minu_details')||'{}');Object.entries(d).forEach(([k,v])=>{if($(k))$(k).value=v});design=localStorage.getItem('minu_design')||'classic'}catch{}renderItems();
+</script></body></html>
